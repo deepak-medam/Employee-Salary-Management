@@ -1,0 +1,6 @@
+Staff ID,Name,Division,Job Title,Grade,Country,Pay Frequency,Joining Date,Base Salary,Fixed Allowance Amount,Annual Variable,Annual Employer Contributions,Annual Benefits,Annual Equity,Office,Cost centre
+000001,Ananya Iyer,Engineering,Software Engineer,G3,IN,annual,2025-01-01,850000,100000,120000,60000,40000,30000,Bengaluru,ENG-01
+000002,Arjun Mehta,Operations,Operations Manager,G4,US,annual,2025-01-01,6250000.0000,333333.3333,625000.0000,333333.3333,250000.0000,125000.0000,New York,OPS-01
+000003,Meera Nair,Engineering,Software Engineer,G3,GB,annual,2025-01-01,5729166.6667,260416.6667,468750.0000,364583.3333,260416.6667,208333.3333,London,ENG-01
+000004,Vivek Reddy,Operations,Operations Manager,G4,IN,annual,2025-01-01,1050000,125000,145000,70000,40000,20000,Hyderabad,OPS-01
+000005,Priya Banerjee,Engineering,Engineering Lead,G5,DE,annual,2025-01-01,5580000.0000,315000.0000,540000.0000,405000.0000,225000.0000,135000.0000,Berlin,ENG-02
