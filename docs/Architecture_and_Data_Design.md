@@ -37,7 +37,7 @@ New employee codes create profiles. Existing codes can update identity fields or
 
 ## Runtime decisions and trade-offs
 
-- **Local runtime.** Vite serves the frontend and proxies API requests to FastAPI. The bootstrap command creates the schema and the initial HR account in an empty PostgreSQL database. An existing portable Windows PostgreSQL instance can be started automatically when `LOCAL_POSTGRES` is enabled. Schema setup uses SQLAlchemy metadata. Changes to an existing schema will need an explicit upgrade step. [Setup instructions](../README.md)
+- **Local runtime.** Vite serves the frontend and proxies API requests to FastAPI. The `init-db` command creates the schema and the initial HR account in an empty PostgreSQL database. An existing portable Windows PostgreSQL instance can be started automatically when `LOCAL_POSTGRES` is enabled. Schema setup uses SQLAlchemy metadata. Changes to an existing schema will need an explicit upgrade step. [Setup instructions](../README.md)
 - **Access controls.** The app has one HR manager role. The API checks cookie-backed sessions and requires a CSRF token for authenticated writes. Organization changes use a data revision to detect edits made after a form or preview was loaded. [Authentication](../backend/app/auth.py) · [Data revision checks](../backend/app/organization.py)
 - **Scope.** Countries are available as reporting dimensions. Using INR throughout gives every salary and band a common comparison basis and keeps exchange-rate maintenance outside this release. The first-sheet convention and in-request import processing simplify the onboarding flow. Many concurrent imports or long-running uploads would be a reason to revisit processing in a worker.
 
@@ -47,4 +47,6 @@ Directory queries are paginated, and PostgreSQL computes grouped report totals. 
 
 Backend unit and PostgreSQL integration tests cover pay calculations, dated history, report populations, and import validation. Frontend tests cover forms and API interactions. Playwright checks page navigation and a confirmed spreadsheet import. CI runs the backend and frontend suites, linting, format checks, and the frontend production build. [CI workflow](../.github/workflows/ci.yml)
 
-For the hosted demo, the planned setup is one HTTPS origin serving the built React app and the FastAPI API with persistent PostgreSQL. The current demo uses the bundled synthetic workbook through the import screen. A repeatable seed command, hosted app, and recorded walkthrough are separate submission deliverables.
+The `seed-demo` command loads the bundled 10,000-employee workbook through the application’s import logic in a fresh database. In the same transaction it creates synthetic base-pay bands for each populated country and grade. The band minimum, midpoint, and maximum use the 10th, 50th, and 90th percentiles of that cohort’s annual base pay, effective on the last joining date in the workbook. [Seed command](../backend/app/cli.py)
+
+For the hosted demo, the planned setup is one HTTPS origin serving the built React app and the FastAPI API with persistent PostgreSQL. The hosted app and recorded walkthrough are separate submission deliverables.

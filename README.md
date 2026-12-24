@@ -11,11 +11,11 @@ Use Python 3.12, Node.js 24, and PostgreSQL 16. For a new setup, create an empty
 Copy-Item .env.example .env
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -e './backend[test]'
-.\.venv\Scripts\python.exe -m app.cli bootstrap
+.\.venv\Scripts\python.exe -m app.cli init-db
 npm.cmd --prefix frontend ci
 ```
 
-Set the HR email and a password of at least 12 characters in `.env` before bootstrapping. Bootstrap creates the tables and initial account. After this one-time setup, run these two commands in separate terminals from the project root.
+Set the HR email and a password of at least 12 characters in `.env` before running `init-db`. It creates the tables and initial HR account. After this one-time setup, run these two commands in separate terminals from the project root.
 
 ```powershell
 .\.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --no-access-log
@@ -24,9 +24,19 @@ npm.cmd --prefix frontend run dev
 
 The backend checks the database connection at startup. Open the [app](http://127.0.0.1:5173). The backend also serves [API documentation](http://127.0.0.1:8000/docs).
 
-## Demo and tests
+## Seed the demo
 
-On **Import & export**, preview and import the [small CSV](examples/onboarding.csv) or the [10,000-employee workbook](examples/synthetic-employees-10000.xlsx). Download the template to see the recognized columns. Each row is keyed by Employee ID: new IDs create employees, existing IDs are updated, and other columns are saved as additional fields. If rows have errors, correct the values or skip the rows in the preview, then recheck; your file is left unchanged. Enter all pay amounts in INR.
+Point `DATABASE_URL` at an empty demo database and run `init-db` as above. Then run this command from the repository root.
+
+```powershell
+.\.venv\Scripts\python.exe -m app.cli seed-demo
+```
+
+The command loads the [10,000-employee workbook](examples/synthetic-employees-10000.xlsx) and creates synthetic salary bands for each country and grade represented in the workbook. Run it after `init-db` and before adding organization data. If that database was already seeded by this command, rerunning it exits without applying any changes.
+
+Sign in and open **Analytics → Band health** to see the seeded bands and pay exceptions. To demo spreadsheet validation separately, preview the [sample workbook with errors](examples/import-test-150-with-errors.xlsx) under **Import & export**.
+
+## Tests
 
 Unit tests need no database. Set TEST_DATABASE_URL to a separate PostgreSQL database to include the integration tests.
 
