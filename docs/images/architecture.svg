@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="280" viewBox="0 0 1120 280" role="img" aria-labelledby="title description">
+  <title id="title">Employee Salary Management architecture</title>
+  <desc id="description">The HR manager uses a React browser app. It calls the FastAPI backend over HTTP. The backend handles spreadsheet imports, business rules, and reporting and reads and writes PostgreSQL.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto" markerUnits="userSpaceOnUse" viewBox="0 0 8 8">
+      <path d="M1 1l5 3-5 3" fill="none" stroke="#596b94" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="1118" height="278" rx="20" fill="#f5f7ff" stroke="#d9dff1"/>
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <g fill="#fff" stroke="#cbd5f0" stroke-width="1.5">
+      <rect x="28" y="37" width="295" height="206" rx="14"/>
+      <rect x="413" y="37" width="295" height="206" rx="14" stroke="#d6c8ef"/>
+      <rect x="797" y="37" width="295" height="206" rx="14"/>
+    </g>
+    <g font-size="17" font-weight="600">
+      <text x="51" y="77" fill="#254ac0">HR manager’s browser</text>
+      <text x="436" y="77" fill="#58379e">Application backend</text>
+      <text x="820" y="77" fill="#254ac0">Relational database</text>
+    </g>
+    <g font-size="27" font-weight="700" fill="#182347">
+      <text x="51" y="114">React + TypeScript</text>
+      <text x="436" y="114">FastAPI</text>
+      <text x="820" y="114">PostgreSQL</text>
+    </g>
+    <g font-size="18" fill="#465574">
+      <text x="51" y="153">Employees and salary bands</text>
+      <text x="51" y="180">Overview and analytics</text>
+      <text x="51" y="207">Import and export screens</text>
+      <text x="436" y="153">Sessions and business rules</text>
+      <text x="436" y="180">Reporting and pay calculations</text>
+      <text x="436" y="207">Spreadsheet imports</text>
+      <text x="820" y="153">Employee and salary history</text>
+      <text x="820" y="180">Reference data and bands</text>
+      <text x="820" y="207">Audits and import receipts</text>
+    </g>
+    <g stroke="#596b94" stroke-width="2" marker-end="url(#arrow)">
+      <path d="M333 144h70"/>
+      <path d="M718 144h69"/>
+    </g>
+    <g fill="#465574" font-size="15" font-weight="600" text-anchor="middle">
+      <text x="368" y="124">HTTP</text>
+      <text x="753" y="124">SQL</text>
+    </g>
+  </g>
+</svg>

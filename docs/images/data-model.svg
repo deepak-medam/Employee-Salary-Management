@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="444" viewBox="0 0 1120 444" role="img" aria-labelledby="title description">
+  <title id="title">Effective-dated compensation data model</title>
+  <desc id="description">One employee can have many assignment, employment status, and compensation versions. One salary band scope, defined by country and grade with an optional job title, can have many salary band versions. Versions are identified by their parent, effective date, and revision number.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto" markerUnits="userSpaceOnUse" viewBox="0 0 8 8">
+      <path d="M1 1l5 3-5 3" fill="none" stroke="#596b94" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="1118" height="442" rx="20" fill="#f5f7ff" stroke="#d9dff1"/>
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <rect x="22" y="22" width="638" height="363" rx="14" fill="#eef2ff" stroke="#d1daf4"/>
+    <rect x="680" y="22" width="418" height="363" rx="14" fill="#f2edfc" stroke="#dfd3f4"/>
+    <g font-size="20" font-weight="700">
+      <text x="43" y="57" fill="#254ac0">Employee records</text>
+      <text x="702" y="57" fill="#58379e">Salary band records</text>
+    </g>
+    <g fill="none" stroke="#596b94" stroke-width="1.8" marker-end="url(#arrow)">
+      <path d="M261 224h36v-95h39"/>
+      <path d="M261 224h75"/>
+      <path d="M261 224h36v95h39"/>
+      <path d="M889 161v26"/>
+      <path d="M889 259v26"/>
+    </g>
+    <g fill="#fff" stroke="#cbd5f0">
+      <rect x="43" y="173" width="218" height="102" rx="11"/>
+      <rect x="344" y="89" width="294" height="80" rx="11"/>
+      <rect x="344" y="184" width="294" height="80" rx="11"/>
+      <rect x="344" y="279" width="294" height="80" rx="11"/>
+    </g>
+    <g fill="#fff" stroke="#d6c8ef">
+      <rect x="702" y="89" width="374" height="72" rx="11"/>
+      <rect x="702" y="187" width="374" height="72" rx="11"/>
+      <rect x="702" y="285" width="374" height="72" rx="11"/>
+    </g>
+    <g fill="#182347" font-size="19" font-weight="700">
+      <text x="59" y="204">Employee identity</text>
+      <text x="361" y="119">Assignment versions</text>
+      <text x="361" y="214">Employment status versions</text>
+      <text x="361" y="309">Compensation versions</text>
+      <text x="719" y="118">Organization references</text>
+      <text x="719" y="216">Salary band scope</text>
+      <text x="719" y="314">Salary band versions</text>
+    </g>
+    <g fill="#465574" font-size="16">
+      <text x="59" y="231">Internal ID, employee code</text>
+      <text x="59" y="253">Profile and joining date</text>
+      <text x="361" y="145">Country, department, title, and grade</text>
+      <text x="361" y="240">Active or archived</text>
+      <text x="361" y="335">Pay frequency and six INR amounts</text>
+      <text x="719" y="141">Countries, grades, and job titles</text>
+      <text x="719" y="239">Country and grade, with an optional title</text>
+      <text x="719" y="337">Min, midpoint, max, pay basis, and status</text>
+      <text x="560" y="420" text-anchor="middle">A parent record can have multiple versions, ordered by effective date and revision number.</text>
+    </g>
+  </g>
+</svg>
