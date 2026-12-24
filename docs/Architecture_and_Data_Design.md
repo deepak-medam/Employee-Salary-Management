@@ -49,4 +49,4 @@ Backend unit and PostgreSQL integration tests cover pay calculations, dated hist
 
 The `seed-demo` command loads the bundled 10,000-employee workbook through the application’s import logic in a fresh database. In the same transaction it creates synthetic base-pay bands for each populated country and grade. The band minimum, midpoint, and maximum use the 10th, 50th, and 90th percentiles of that cohort’s annual base pay, effective on the last joining date in the workbook. [Seed command](../backend/app/cli.py)
 
-For the hosted demo, the planned setup is one HTTPS origin serving the built React app and the FastAPI API with persistent PostgreSQL. The hosted app and recorded walkthrough are separate submission deliverables.
+The [Render Blueprint](../render.yaml) builds React and runs FastAPI on one HTTPS origin. FastAPI serves the built UI and keeps the API under `/api/v1`. The Blueprint provisions PostgreSQL and links it to the web service over Render’s private network. The service initializes the database and applies the idempotent demo seed before serving requests. [Render deployment instructions](../README.md#deploy-on-render)

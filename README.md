@@ -55,3 +55,9 @@ GitHub Actions runs the same checks, with a PostgreSQL service for the integrati
 With the app running, `npm.cmd --prefix frontend run test:e2e` signs in with `E2E_HR_EMAIL` and `E2E_HR_PASSWORD` and checks every page. Set `PLAYWRIGHT_CHANNEL=msedge` to use the installed Edge browser. The spreadsheet import test adds an employee, so it runs only when `E2E_ALLOW_WRITES=1` is set, against a disposable database.
 
 Run npm.cmd --prefix frontend run generate:api with the backend running after changing API contracts.
+
+## Deploy on Render
+
+Create a [Render Blueprint](https://dashboard.render.com/blueprints) from this repository’s `main` branch. The root [render.yaml](render.yaml) defines one web service for the React build and FastAPI plus a private PostgreSQL connection. When prompted, set `HR_EMAIL` to the demo account’s email and choose a unique `HR_PASSWORD` of at least 12 characters.
+
+The service initializes and seeds its database on first start. Subsequent starts reuse the existing seed. After the deploy becomes healthy, sign in at the service URL and open **Analytics → Band health** to verify coverage of 10,000 synthetic employees. Render’s [free Postgres plan](https://render.com/docs/free#free-postgres) expires after 30 days.

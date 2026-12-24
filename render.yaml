@@ -1,0 +1,36 @@
+services:
+  - type: web
+    name: employee-salary-management
+    runtime: python
+    plan: free
+    region: singapore
+    buildCommand: python -m pip install -e ./backend && npm --prefix frontend ci --include=dev && npm --prefix frontend run build
+    startCommand: >-
+      python -m app.cli init-db &&
+      python -m app.cli seed-demo &&
+      uvicorn app.main:app --host 0.0.0.0 --port "$PORT" --proxy-headers --no-access-log
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.9"
+      - key: NODE_VERSION
+        value: "24.13.0"
+      - key: FRONTEND_DIST
+        value: frontend/dist
+      - key: SECURE_COOKIES
+        value: "true"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: employee-salary-db
+          property: connectionString
+      - key: HR_EMAIL
+        sync: false
+      - key: HR_PASSWORD
+        sync: false
+
+databases:
+  - name: employee-salary-db
+    plan: free
+    region: singapore
+    postgresMajorVersion: "16"
+    ipAllowList: []

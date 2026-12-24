@@ -27,6 +27,7 @@ class Settings(BaseSettings):
     database_url: str = "postgresql+psycopg://acme:acme@localhost:5432/acme"
     local_postgres: bool = False
     secure_cookies: bool = True
+    frontend_dist: Path | None = None
     session_hours: int = 12
     hr_email: str = "hr@example.test"
     hr_password: str = ""

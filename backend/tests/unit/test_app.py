@@ -111,3 +111,20 @@ def test_openapi_contract(client):
     responses = schema["paths"]["/api/v1/employees"]["get"]["responses"]
     assert responses["409"]["content"]["application/json"]["schema"]["$ref"].endswith("/ErrorEnvelope")
     assert set(schema["paths"]) >= {"/api/v1/imports", "/api/v1/imports/preview", "/api/v1/imports/template"}
+
+
+def test_built_frontend_serves_deep_links_and_keeps_api_routes_separate(app, tmp_path):
+    (tmp_path / "index.html").write_text("<html>Employee Salary Management</html>", encoding="utf-8")
+    assets = tmp_path / "assets"
+    assets.mkdir()
+    (assets / "index-abc.js").write_text("console.log('ready')", encoding="utf-8")
+
+    hosted = create_app(make_settings(frontend_dist=tmp_path), app.state.engine)
+    with TestClient(hosted) as browser:
+        assert "Employee Salary Management" in browser.get("/").text
+        profile = browser.get("/employees/42", headers={"Accept": "text/html"})
+        assert profile.status_code == 200 and "Employee Salary Management" in profile.text
+        assert browser.get("/assets/index-abc.js").text == "console.log('ready')"
+        assert browser.get("/assets/stale.js").status_code == 404
+        assert browser.get("/api/v1/missing", headers={"Accept": "text/html"}).status_code == 404
+        assert browser.get("/health").json() == {"status": "ok"}

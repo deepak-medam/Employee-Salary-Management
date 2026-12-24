@@ -4,9 +4,10 @@ import asyncio
 from contextlib import asynccontextmanager
 from uuid import uuid4
 
-from fastapi import APIRouter, FastAPI, Request
+from fastapi import APIRouter, FastAPI, HTTPException, Request
 from fastapi.exceptions import RequestValidationError
-from fastapi.responses import JSONResponse
+from fastapi.responses import FileResponse, JSONResponse
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 from sqlalchemy.exc import IntegrityError
 
@@ -131,6 +132,19 @@ def create_app(config=None, engine=None):
         return {"status": "ok"}
 
     app.include_router(api_router())
+    dist = app.state.config.frontend_dist
+    if dist is not None:
+        index = dist / "index.html"
+        if not index.is_file():
+            raise RuntimeError("FRONTEND_DIST must point to a built frontend.")
+        app.mount("/assets", StaticFiles(directory=dist / "assets"), name="frontend-assets")
+
+        @app.get("/{path:path}", include_in_schema=False)
+        def frontend(request: Request, path: str):
+            if path.partition("/")[0] == "api" or (path and "text/html" not in request.headers.get("accept", "")):
+                raise HTTPException(status_code=404)
+            return FileResponse(index)
+
     return app
 
 
