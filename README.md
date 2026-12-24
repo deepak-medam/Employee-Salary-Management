@@ -1,5 +1,12 @@
 ﻿# Employee Salary Management
 
+## Demo
+
+  - [Watch the video walkthrough](https://drive.google.com/file/d/1tzzF-mkvSoc1kjwm3SdOsgMr1qwNS29n/view?usp=sharing)
+  - [Open the live app](https://employee-salary-management-7wwe.onrender.com/)
+
+Please ask HR for the login credentials :)
+ 
 Manage employee compensation, salary bands, analytics, and spreadsheet imports in one HR application.
 All compensation and salary band amounts are in Indian rupees (INR).
 
